@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0710">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>爱丽丝号 · 圣诞深空</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d0710' stroke='%23d9ad5e' stroke-width='3'/%3E%3Cpath d='M16 24s-7-4.300-7-9.200A4 4 0 0 1 16 12a4 4 0 0 1 7 2.800C23 19.700 16 24 16 24z' fill='%23e0306c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9fbd580114">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="description" content="用 3D 高斯泼溅做的圣诞小世界，手机打开就能玩。粉丝自制，非官方。">
+<link rel="modulepreload" href="app.js?v=b7d8ffee9e">
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="ui" class="hidden">
+    <header id="brand"><button id="b-cat" aria-label="打开礼物图鉴"><b>爱丽丝号</b><span>圣诞深空专列</span><i id="dots"></i><em id="num">0 / 9</em></button></header>
+    <nav id="top">
+      <button data-a="d916" class="txt desk">9:16 导演演示</button><button data-a="d169" class="txt desk">16:9 导演演示</button><button data-a="roam" class="txt desk">漫游 <kbd>F</kbd></button>
+      <button data-a="demo" class="ico mob" aria-label="自动演示"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></button>
+      <button data-a="gyro" class="ico mob gone" id="b-gyro" aria-label="转动手机环顾"><svg viewBox="0 0 24 24"><rect x="8.300" y="4.500" width="7.400" height="15" rx="1.800"/><path d="M4.800 8.600c-1.200 2.100-1.200 4.700 0 6.800M19.200 8.600c1.200 2.100 1.200 4.700 0 6.800"/></svg></button>
+      <button data-a="music" class="ico" id="b-mus" aria-label="唱片"><svg viewBox="0 0 24 24"><circle cx="7" cy="17.500" r="2.800"/><circle cx="17" cy="15.500" r="2.800"/><path d="M9.800 17.500V6.500l10-2v11"/></svg></button>
+      <button data-a="full" class="ico" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button data-a="help" class="ico" aria-label="操作说明"><svg viewBox="0 0 24 24"><path d="M9 9.200a3 3 0 1 1 4.300 2.700c-.9.500-1.300 1-1.300 2.100M12 17.600v.2"/></svg></button>
+    </nav>
+    <div id="status"></div>
+    <div id="modes">
+      <button data-a="zero" id="b-zero"><svg viewBox="0 0 24 24"><path d="M12 20V9M8 12.500 12 8l4 4.500M6 5.500h12"/></svg><span>失重模式</span><kbd>G</kbd></button>
+      <button data-a="port" id="b-port"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.500 12h7M12.800 9.200 15.600 12l-2.800 2.800"/></svg><span>穿越舷窗</span><kbd>X</kbd></button>
+      <button data-a="eng" id="b-eng"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>工程视图</span><kbd>E</kbd></button>
+      <button data-a="crouch" id="b-cr" class="mob"><svg viewBox="0 0 24 24"><path d="M12 5v10M8 11.500l4 4 4-4M6 19.500h12"/></svg><span>蹲下</span></button>
+    </div>
+    <div id="held">
+      <button data-a="put"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.800 12 15.300l4.500-4.500M5 20h14"/></svg><span>放下</span><kbd>Q</kbd></button>
+      <button data-a="toss"><svg viewBox="0 0 24 24"><path d="M4 19C6 9 12 5.500 19 6.500M14.500 3.200 19.300 6.500l-3.500 4.600"/></svg><span>抛出去</span><kbd>T</kbd></button>
+      <button data-a="shot"><svg viewBox="0 0 24 24"><path d="M4 8.500h3.500L9 6h6l1.500 2.500H20v10.500H4z"/><circle cx="12" cy="13.200" r="3.400"/></svg><span>合影</span><kbd>P</kbd></button>
+    </div>
+    <div id="pill"></div><button id="hint"></button>
+    <div id="chg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="chgr" cx="60" cy="60" r="52"/></svg><b></b></div>
+    <div id="form"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle id="ring" cx="18" cy="18" r="15"/></svg><p><b></b><span></span></p></div>
+    <aside id="card"><p class="no"></p><h2></h2><h3></h3><p class="tx"></p><p class="tip"></p><button data-a="cardx">收下礼物</button></aside>
+    <div id="toast"></div><div id="song"></div><div id="stat"></div><div id="cross"></div>
+    <div id="joy"><i></i></div><div id="joyhint"><span>走动</span></div>
+    <div id="tap"></div><div id="cap"></div><button id="stop" data-a="stop">退出演示</button><button id="skip" data-a="skip">跳过</button>
+    <div id="after"><p>唯九，全员到齐</p><div><button data-a="shot">拍张全家福</button><button data-a="again">再看一遍</button></div></div>
+  </div>
+  <section id="cat"><div><header><h2>唯九份礼物</h2><p id="cat-sub"></p><button data-a="catx" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><ol id="grid"></ol><div class="acts"><button id="b-fin" data-a="again">再看一遍大结局</button><button id="b-wrap" data-a="rewrap">把礼物重新包好，再拆一遍</button></div><footer>粉丝自制的圣诞小世界，非官方作品。娃娃造型参考粉丝自制的棉花娃娃，版权归各自作者所有。</footer></div></section>
+  <section id="help"><div><header><h2>舱内指南</h2><button data-a="helpx" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="help-b"></div></div></section>
+  <section id="pic"><div><img alt="刚拍的相片"><nav><button data-a="save">保存相片</button><button data-a="picx">继续玩</button></nav><small>相片只留在这台设备上，不会上传</small></div></section>
+  <section id="load"><div class="sky"></div><div class="in"><svg id="porth" viewBox="0 0 200 200"><defs><radialGradient id="g" cx=".32" cy=".3" r="1"><stop offset="0" stop-color="#3a2350"/><stop offset=".55" stop-color="#170d24"/><stop offset="1" stop-color="#0a0610"/></radialGradient><clipPath id="k"><circle cx="100" cy="100" r="74"/></clipPath></defs><circle cx="100" cy="100" r="74" fill="url(#g)"/><g clip-path="url(#k)"><circle cx="128" cy="150" r="62" fill="#16345e"/><circle cx="116" cy="140" r="62" fill="#4d8fd0" opacity=".32"/><g id="lsnow" fill="#fff"></g></g><circle cx="100" cy="100" r="84" class="rim"/><circle cx="100" cy="100" r="84" class="pr" id="lp"/></svg><h1>爱丽丝号</h1><p>圣诞深空专列 · 载着唯九份礼物</p><button id="go" disabled>正在点亮彩灯 <b>0%</b></button><small>粉丝自制，非官方 · 戴上耳机更好听</small></div></section>
+</div>
+<script type="module" src="app.js?v=b7d8ffee9e"></script>
+</body>
+</html>
