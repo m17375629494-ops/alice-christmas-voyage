@@ -7,12 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>爱丽丝号 · 圣诞深空</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d0710' stroke='%23d9ad5e' stroke-width='3'/%3E%3Cpath d='M16 24s-7-4.300-7-9.200A4 4 0 0 1 16 12a4 4 0 0 1 7 2.800C23 19.700 16 24 16 24z' fill='%23e0306c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=9fbd580114">
+<link rel="stylesheet" href="style.css?v=f9184c7549">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="description" content="用 3D 高斯泼溅做的圣诞小世界，手机打开就能玩。粉丝自制，非官方。">
-<link rel="modulepreload" href="app.js?v=b7d8ffee9e">
 </head>
 <body>
 <div id="stage">
@@ -51,8 +50,9 @@
   <section id="cat"><div><header><h2>唯九份礼物</h2><p id="cat-sub"></p><button data-a="catx" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><ol id="grid"></ol><div class="acts"><button id="b-fin" data-a="again">再看一遍大结局</button><button id="b-wrap" data-a="rewrap">把礼物重新包好，再拆一遍</button></div><footer>粉丝自制的圣诞小世界，非官方作品。娃娃造型参考粉丝自制的棉花娃娃，版权归各自作者所有。</footer></div></section>
   <section id="help"><div><header><h2>舱内指南</h2><button data-a="helpx" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="help-b"></div></div></section>
   <section id="pic"><div><img alt="刚拍的相片"><nav><button data-a="save">保存相片</button><button data-a="picx">继续玩</button></nav><small>相片只留在这台设备上，不会上传</small></div></section>
-  <section id="load"><div class="sky"></div><div class="in"><svg id="porth" viewBox="0 0 200 200"><defs><radialGradient id="g" cx=".32" cy=".3" r="1"><stop offset="0" stop-color="#3a2350"/><stop offset=".55" stop-color="#170d24"/><stop offset="1" stop-color="#0a0610"/></radialGradient><clipPath id="k"><circle cx="100" cy="100" r="74"/></clipPath></defs><circle cx="100" cy="100" r="74" fill="url(#g)"/><g clip-path="url(#k)"><circle cx="128" cy="150" r="62" fill="#16345e"/><circle cx="116" cy="140" r="62" fill="#4d8fd0" opacity=".32"/><g id="lsnow" fill="#fff"></g></g><circle cx="100" cy="100" r="84" class="rim"/><circle cx="100" cy="100" r="84" class="pr" id="lp"/></svg><h1>爱丽丝号</h1><p>圣诞深空专列 · 载着唯九份礼物</p><button id="go" disabled>正在点亮彩灯 <b>0%</b></button><small>粉丝自制，非官方 · 戴上耳机更好听</small></div></section>
+  <section id="load" class="wait"><div class="sky"></div><div class="in"><svg id="porth" viewBox="0 0 200 200"><defs><radialGradient id="g" cx=".32" cy=".3" r="1"><stop offset="0" stop-color="#3a2350"/><stop offset=".55" stop-color="#170d24"/><stop offset="1" stop-color="#0a0610"/></radialGradient><clipPath id="k"><circle cx="100" cy="100" r="74"/></clipPath></defs><circle cx="100" cy="100" r="74" fill="url(#g)"/><g clip-path="url(#k)"><circle cx="128" cy="150" r="62" fill="#16345e"/><circle cx="116" cy="140" r="62" fill="#4d8fd0" opacity=".32"/><g id="lsnow" fill="#fff"></g></g><circle cx="100" cy="100" r="84" class="rim"/><circle cx="100" cy="100" r="84" class="pr" id="lp"/></svg><h1>爱丽丝号</h1><p>圣诞深空专列 · 载着唯九份礼物</p><button id="go" disabled>正在靠近飞船…</button><em id="tip"></em><small>粉丝自制，非官方 · 戴上耳机更好听</small></div></section>
 </div>
-<script type="module" src="app.js?v=b7d8ffee9e"></script>
+<script>function lost(){var g=document.getElementById('go'),n=9;try{n=+sessionStorage.getItem('lost')||0;sessionStorage.setItem('lost',n+1)}catch(e){}if(n<3)return setTimeout(function(){location.reload()},1200*(n+1));document.getElementById('load').className='';g.disabled=false;g.textContent='网络不太顺，点一下重试';g.onclick=function(){try{sessionStorage.removeItem('lost')}catch(e){}location.reload()}}</script>
+<script type="module" src="app.js?v=dd1fd612f0" onerror="lost()"></script>
 </body>
 </html>
